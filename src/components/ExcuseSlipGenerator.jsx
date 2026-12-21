@@ -1,16 +1,16 @@
 import React, { useState, useRef } from 'react';
 import { toPng } from 'html-to-image';
-import { FileText, Copy, Check, Download, Stamp } from 'lucide-react';
+import { Copy, Check, Download, Shield } from 'lucide-react';
 
 export default function ExcuseSlipGenerator() {
   const [sender, setSender] = useState('');
   const [recipient, setRecipient] = useState('');
   const [preset, setPreset] = useState('សុំលើកលែងចងដៃការ (Wedding Exemption)');
   const [customReason, setCustomReason] = useState('');
-  const [paybackDate, setPaybackDate] = useState('ថ្ងៃបើកប្រាក់ខែ (Payday)');
+  const [paybackDate, setPaybackDate] = useState('ថ្ងៃបើកប្រាក់ខែ (Next Payday)');
   const [copied, setCopied] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
-  const [letterNo] = useState(() => `DOC-${Math.floor(10000 + Math.random() * 90000)}`);
+  const [letterNo] = useState(() => `${Math.floor(100 + Math.random() * 899)}/ស.ម.អ`);
 
   const slipRef = useRef(null);
 
@@ -25,8 +25,14 @@ export default function ExcuseSlipGenerator() {
   const senderDisplay = sender.trim() || 'សមាជិកអត់លុយ';
   const recipientDisplay = recipient.trim() || 'មិត្តភក្តិ / ម្ចាស់កម្មវិធី';
 
+  const todayKh = new Date().toLocaleDateString('en-GB', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+  });
+
   const handleCopy = () => {
-    const text = `🏛 លិខិតបញ្ជាក់ផ្លូវការ (លេខ: ${letterNo})\nសមាគមមនុស្សអត់លុយ (ABP)\n\nសូមគោរពជូន៖ ${recipientDisplay}\nពីឈ្មោះ៖ ${senderDisplay}\nកម្មវត្ថុ៖ ${finalPurpose}\nកាលបរិច្ឆេទសងវិញ៖ ${paybackDate}\n\nបញ្ជាក់៖ សាមីខ្លួនពិតជាអត់លុយមែន (ABA នៅសល់ $0.12)។ សូមមេត្តាយោគយល់!`;
+    const text = `🏛 សមាគមមនុស្សអត់លុយ (លេខ៖ ${letterNo})\nពាក្យស្នើសុំអនុគ្រោះផ្លូវការ (PARODY)\n\nសូមគោរពជូន៖ ${recipientDisplay}\nពីសមាជិកឈ្មោះ៖ ${senderDisplay}\nកម្មវត្ថុ៖ ${finalPurpose}\nកាលបរិច្ឆេទសងវិញ៖ ${paybackDate}\n\nបញ្ជាក់៖ សាមីខ្លួនពិតជាអត់លុយមែន (ABA នៅសល់ $0.12)។ សូមមេត្តាយោគយល់!`;
     navigator.clipboard.writeText(text);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
@@ -38,7 +44,7 @@ export default function ExcuseSlipGenerator() {
     try {
       const dataUrl = await toPng(slipRef.current, { cacheBust: true, pixelRatio: 2 });
       const link = document.createElement('a');
-      link.download = `${letterNo}-slip.png`;
+      link.download = `ABP-Letter-${letterNo.replace('/', '-')}.png`;
       link.href = dataUrl;
       link.click();
     } catch (err) {
@@ -49,13 +55,13 @@ export default function ExcuseSlipGenerator() {
   };
 
   return (
-    <section className="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+    <section className="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-7">
       <div className="border-b border-slate-100 pb-4 mb-6">
         <h2 className="font-moul text-lg sm:text-xl text-slate-900">
           ម៉ាស៊ីនបង្កើតលិខិតសុំលើកលែង / សុំជំពាក់
         </h2>
         <p className="text-xs sm:text-sm text-slate-500 mt-1">
-          Official (Funny) Broke Exemption Letter · ចេញលិខិតផ្លូវការផ្ញើចូលគ្រុប Telegram
+          Official (Parody) Administrative Letter · ចេញលិខិតរដ្ឋបាលផ្ញើចូលគ្រុប Telegram
         </p>
       </div>
 
@@ -92,7 +98,7 @@ export default function ExcuseSlipGenerator() {
 
           <div>
             <label className="block text-sm font-semibold text-slate-700 mb-1.5">
-              គោលបំណង (Purpose)
+              កម្មវត្ថុ (Purpose)
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {presets.map((item) => (
@@ -103,7 +109,7 @@ export default function ExcuseSlipGenerator() {
                     setPreset(item);
                     setCustomReason('');
                   }}
-                  className={`text-left text-xs px-3 py-2 rounded-xl border transition cursor-pointer ${
+                  className={`text-left text-xs px-3 py-2.5 rounded-xl border transition cursor-pointer ${
                     preset === item && !customReason.trim()
                       ? 'bg-amber-100 border-amber-500 text-slate-900 font-bold'
                       : 'border-slate-200 text-slate-600 hover:bg-slate-50'
@@ -144,60 +150,95 @@ export default function ExcuseSlipGenerator() {
             </select>
           </div>
         </div>
-        {/* Right: Official Stamped Letter Preview */}
+        {/* Right: Formal Cambodian Administrative Letter Preview */}
         <div className="flex flex-col items-center">
           <div
             ref={slipRef}
-            className="w-full max-w-md bg-[#fffdf7] border-2 border-slate-800 rounded-xl p-5 shadow-md text-slate-900 relative"
+            className="w-full max-w-md bg-[#fcfaf2] border-4 border-double border-slate-800 rounded-lg p-6 shadow-md text-slate-900 relative"
           >
-            {/* Letterhead */}
-            <div className="text-center border-b-2 border-slate-800 pb-3 mb-4">
+            {/* Formal Institutional Letterhead */}
+            <div className="text-center mb-4">
+              <div className="w-9 h-9 mx-auto mb-1.5 rounded-full bg-slate-900 text-amber-400 flex items-center justify-center border border-amber-500">
+                <Shield className="w-4 h-4" />
+              </div>
               <p className="font-moul text-sm text-slate-900">
-                សមាគមមនុស្សអត់លុយ (មិនផ្លូវការ)
+                សមាគមមនុស្សអត់លុយ
               </p>
-              <p className="text-[10px] font-bold tracking-widest text-slate-500 uppercase mt-0.5">
-                Association of Broke People · Official Excuse Slip
+              <p className="font-moul text-[11px] text-slate-700 mt-0.5">
+                រួមគ្នាអត់លុយ តែសប្បាយចិត្ត
               </p>
-              <p className="text-[11px] font-mono text-amber-700 font-bold mt-1">
-                លេខលិខិត / Ref: {letterNo}
-              </p>
+              <div className="flex items-center justify-center gap-1.5 mt-1.5">
+                <span className="h-[1.5px] w-12 bg-slate-800" />
+                <span className="text-[10px] text-amber-600">❖</span>
+                <span className="h-[1.5px] w-12 bg-slate-800" />
+              </div>
             </div>
 
-            {/* Body Text */}
-            <div className="space-y-2.5 text-xs sm:text-sm leading-relaxed">
+            {/* Document Ref Number */}
+            <div className="flex justify-between items-center text-[11px] text-slate-700 mb-3">
+              <span className="font-semibold">លេខ៖ {letterNo}</span>
+              <span className="text-[10px] uppercase tracking-wider text-slate-400 font-bold">
+                PARODY DOCUMENT
+              </span>
+            </div>
+
+            {/* Formal Title */}
+            <h3 className="font-moul text-xs sm:text-sm text-center text-slate-900 underline underline-offset-4 mb-4">
+              លិខិតបញ្ជាក់ និងស្នើសុំអនុគ្រោះ
+            </h3>
+
+            {/* Body Paragraphs */}
+            <div className="space-y-2.5 text-xs sm:text-[13px] leading-relaxed text-slate-800">
               <p>
                 <span className="font-bold">សូមគោរពជូន៖</span>{' '}
-                <span className="underline decoration-dotted font-semibold">{recipientDisplay}</span>
+                <span className="font-bold text-slate-950">{recipientDisplay}</span>
               </p>
-              <p>
-                <span className="font-bold">ពីសមាជិកឈ្មោះ៖</span>{' '}
-                <span className="underline decoration-dotted font-semibold">{senderDisplay}</span>
-              </p>
-              <p>
+
+              <p className="pl-4">
                 <span className="font-bold">កម្មវត្ថុ៖</span>{' '}
-                <span className="bg-amber-100 px-1.5 py-0.5 rounded font-bold text-slate-900">
+                <span className="font-bold text-slate-950 underline decoration-dotted">
                   {finalPurpose}
                 </span>
               </p>
-              <p className="text-slate-700 text-xs pt-1">
-                សមាគមមនុស្សអត់លុយ សូមបញ្ជាក់ថា សាមីខ្លួនខាងលើពិតជាកំពុងជួបវិបត្តិហិរញ្ញវត្ថុធ្ងន់ធ្ងរ (សល់តែកាក់ក្នុងកាបូប) ពិតប្រាកដមែន។ សូមមេត្តាយោគយល់ និងអនុគ្រោះដល់៖{' '}
-                <span className="font-bold text-slate-900">{paybackDate}</span>។
+
+              <p className="indent-6 text-justify pt-1">
+                សេចក្តីដូចមានចែងក្នុងកម្មវត្ថុខាងលើ សមាគមមនុស្សអត់លុយ សូមបញ្ជាក់ជូនថា សមាជិកឈ្មោះ{' '}
+                <strong className="text-slate-950">{senderDisplay}</strong>{' '}
+                ពិតជាកំពុងជួបវិបត្តិហិរញ្ញវត្ថុធ្ងន់ធ្ងរ (សមតុល្យ ABA នៅសល់ក្រោម $0.50) ពិតប្រាកដមែន។
+              </p>
+
+              <p className="indent-6 text-justify">
+                អាស្រ័យហេតុនេះ សូម <strong className="text-slate-950">{recipientDisplay}</strong>{' '}
+                មេត្តាយោគយល់ និងអនុគ្រោះរង់ចាំរហូតដល់{' '}
+                <strong className="bg-amber-200/70 px-1.5 py-0.5 rounded text-slate-950">
+                  {paybackDate}
+                </strong>{' '}
+                ដោយក្តីអនុគ្រោះ។
               </p>
             </div>
 
-            {/* Stamp & Signature Row */}
-            <div className="mt-6 pt-3 border-t border-slate-200 flex items-end justify-between">
-              <div className="text-[10px] text-slate-400">
-                <p>* លិខិតនេះគ្មានតម្លៃផ្លូវច្បាប់ទេ</p>
-                <p>For parody & entertainment only</p>
+            {/* Date & Signature Block with Circular Crimson Seal */}
+            <div className="mt-6 pt-2 flex items-end justify-between">
+              <div className="text-[9px] text-slate-400 max-w-[140px] leading-tight">
+                * ឯកសារនេះបង្កើតឡើងសម្រាប់កម្សាន្ត (Parody) ប៉ុណ្ណោះ គ្មានតម្លៃផ្លូវច្បាប់ឡើយ។
               </div>
 
-              <div className="text-center relative">
-                <div className="rotate-[-10deg] border-2 border-red-600 text-red-600 px-2.5 py-1 rounded-lg text-[10px] font-extrabold uppercase flex items-center gap-1 bg-red-50/70">
-                  <Stamp className="w-3.5 h-3.5" />
-                  <span>អនុម័ត · អត់លុយមែន</span>
+              <div className="text-center relative pr-2">
+                <p className="text-[10px] text-slate-700">
+                  ធ្វើនៅភ្នំពេញ, ថ្ងៃទី {todayKh}
+                </p>
+                <p className="font-moul text-[10px] text-slate-900 mt-0.5">
+                  ប្រធានសមាគម
+                </p>
+
+                {/* Circular Crimson Official Stamp */}
+                <div className="w-20 h-20 mx-auto -mt-2 rounded-full border-2 border-red-600/85 flex flex-col items-center justify-center text-red-600/90 -rotate-12 select-none pointer-events-none bg-red-500/5">
+                  <div className="w-16 h-16 rounded-full border border-red-600/70 flex flex-col items-center justify-center p-1 text-center">
+                    <span className="text-[7px] font-extrabold leading-tight">សមាគមមនុស្សអត់លុយ</span>
+                    <span className="text-[8px] font-black tracking-tighter my-0.5">★ អនុម័ត ★</span>
+                    <span className="text-[6px] font-bold uppercase">PARODY SEAL</span>
+                  </div>
                 </div>
-                <p className="text-[10px] font-bold text-slate-700 mt-1">ប្រធានសមាគម</p>
               </div>
             </div>
           </div>
@@ -207,7 +248,7 @@ export default function ExcuseSlipGenerator() {
             <button
               type="button"
               onClick={handleCopy}
-              className="bg-slate-800 hover:bg-slate-900 text-white font-semibold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 text-xs sm:text-sm transition cursor-pointer"
+              className="bg-slate-900 hover:bg-slate-800 text-white font-semibold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 text-xs sm:text-sm transition cursor-pointer"
             >
               {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
               <span>{copied ? 'បានចម្លង!' : 'ចម្លងអត្ថបទ (Copy)'}</span>
@@ -217,7 +258,7 @@ export default function ExcuseSlipGenerator() {
               type="button"
               onClick={handleDownload}
               disabled={isDownloading}
-              className="bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 text-xs sm:text-sm transition cursor-pointer disabled:opacity-50"
+              className="bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 text-xs sm:text-sm transition cursor-pointer disabled:opacity-50"
             >
               <Download className="w-4 h-4" />
               <span>{isDownloading ? 'កំពុងទាញ...' : 'ទាញយកជារូបភាព'}</span>
