@@ -36,7 +36,7 @@ export default function SurvivalCalculator({ onApplyToCard }) {
       title: 'ស្រាល (សល់ $5)',
       badge: `សេដ្ឋីបណ្តោះអាសន្ន (${daysLeft} ថ្ងៃ)`,
       color: 'text-emerald-700 bg-emerald-50 border-emerald-200',
-      advice: 'សូមរក្សាជំហរនេះឱ្យបានយូរ កុំទាន់ចូល TikTok Shop ឱ្យសោះ!',
+      advice: 'សូមរក្សាជំហរនេះឱ្យបានយូរ កុំទាន់ចូលមើលអីវ៉ាន់អនឡាញឱ្យសោះ!',
     };
   };
 

@@ -117,7 +117,7 @@ export default function MemberCardGenerator({ initialLevel }) {
             >
               <option value="កាហ្វេប្រចាំថ្ងៃ (Daily Iced Coffee)">កាហ្វេប្រចាំថ្ងៃ (Daily Iced Coffee)</option>
               <option value="ធៀបការមិត្តភក្តិ (Wedding Invites)">ធៀបការមិត្តភក្តិ (Wedding Invites)</option>
-              <option value="TikTok Shop / Food Delivery">TikTok Shop / Food Delivery</option>
+              <option value="Online Shopping / Food Delivery">Online Shopping / Food Delivery</option>
               <option value="ប្រាក់ខែមិនទាន់បើក (Waiting for Payday)">ប្រាក់ខែមិនទាន់បើក (Waiting for Payday)</option>
             </select>
           </div>

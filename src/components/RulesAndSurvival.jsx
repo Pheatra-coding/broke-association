@@ -6,7 +6,7 @@ export default function RulesAndSurvival({ showRulesSection }) {
 
   const rules = [
     {
-      kh: 'សមាជិកត្រូវពិនិត្យសមតុល្យ ABA មុនពេលចុចកម្ម៉ង់ GrabFood ឬ TikTok Shop ជានិច្ច។',
+      kh: 'សមាជិកត្រូវពិនិត្យសមតុល្យ ABA មុនពេលចុចកម្ម៉ង់ម្ហូប ឬទិញអីវ៉ាន់អនឡាញជានិច្ច។។',
       en: 'Always check your ABA balance before opening GrabFood or TikTok Shop.',
     },
     {
